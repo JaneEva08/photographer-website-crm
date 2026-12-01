@@ -1,5 +1,5 @@
 services:
-  # VPh06 Nginx serves the site; VPh06 builds the static app into this image.
+  # Nginx serves the site; the frontend build is included in this image.
   nginx:
     build:
       context: ./frontend

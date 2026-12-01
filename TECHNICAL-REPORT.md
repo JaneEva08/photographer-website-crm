@@ -1,4 +1,4 @@
-# Отчёт по домашнему заданию VPh06
+# Сайт фотографа и мини-CRM — технический отчёт
 
 ## О проекте
 
@@ -14,24 +14,24 @@
 
 | Язык | Тема | Скриншот |
 |:--|:--|:--|
-| Deutsch | Светлая | ![Сайт на немецком, светлая тема — desktop](vph06-photographer-crm/docs/vph06-site-desktop-de-light.png) |
-| Deutsch | Тёмная | ![Сайт на немецком, тёмная тема — desktop](vph06-photographer-crm/docs/vph06-site-desktop-de-dark.png) |
-| English | Тёмная | ![Сайт на английском, тёмная тема — desktop](vph06-photographer-crm/docs/vph06-site-desktop-en-dark.png) |
-| Русский | Светлая | ![Сайт на русском, светлая тема — desktop](vph06-photographer-crm/docs/vph06-site-desktop-ru-light.png) |
+| Deutsch | Светлая | ![Сайт на немецком, светлая тема — desktop](photographer-crm/docs/site-desktop-de-light.png) |
+| Deutsch | Тёмная | ![Сайт на немецком, тёмная тема — desktop](photographer-crm/docs/site-desktop-de-dark.png) |
+| English | Тёмная | ![Сайт на английском, тёмная тема — desktop](photographer-crm/docs/site-desktop-en-dark.png) |
+| Русский | Светлая | ![Сайт на русском, светлая тема — desktop](photographer-crm/docs/site-desktop-ru-light.png) |
 
 ### Сайт на телефоне — три языка и две темы
 
 | Язык | Светлая тема | Тёмная тема |
 |:--|:--:|:--:|
-| Deutsch | ![Сайт на немецком, светлая тема — mobile](vph06-photographer-crm/docs/vph06-site-de-light.png) | ![Сайт на немецком, тёмная тема — mobile](vph06-photographer-crm/docs/vph06-site-de-dark.png) |
-| English | ![Сайт на английском, светлая тема — mobile](vph06-photographer-crm/docs/vph06-site-en-light.png) | ![Сайт на английском, тёмная тема — mobile](vph06-photographer-crm/docs/vph06-site-en-dark.png) |
-| Русский | ![Сайт на русском, светлая тема — mobile](vph06-photographer-crm/docs/vph06-site-ru-light.png) | ![Сайт на русском, тёмная тема — mobile](vph06-photographer-crm/docs/vph06-site-ru-dark.png) |
+| Deutsch | ![Сайт на немецком, светлая тема — mobile](photographer-crm/docs/site-de-light.png) | ![Сайт на немецком, тёмная тема — mobile](photographer-crm/docs/site-de-dark.png) |
+| English | ![Сайт на английском, светлая тема — mobile](photographer-crm/docs/site-en-light.png) | ![Сайт на английском, тёмная тема — mobile](photographer-crm/docs/site-en-dark.png) |
+| Русский | ![Сайт на русском, светлая тема — mobile](photographer-crm/docs/site-ru-light.png) | ![Сайт на русском, тёмная тема — mobile](photographer-crm/docs/site-ru-dark.png) |
 
 ### Форма заявки
 
 | Начало формы | Согласие и отправка |
 |:--:|:--:|
-| ![Поля формы заявки](vph06-photographer-crm/docs/vph06-site-form-start.png) | ![Согласие и кнопка отправки заявки](vph06-photographer-crm/docs/vph06-site-form-consent.png) |
+| ![Поля формы заявки](photographer-crm/docs/site-form-start.png) | ![Согласие и кнопка отправки заявки](photographer-crm/docs/site-form-consent.png) |
 
 ## 1. Авторизация и администрирование
 
@@ -45,22 +45,22 @@
 - Удаление услуги реализовано как деактивация для сохранения истории. `DELETE` возвращает HTTP 204; неактивная услуга отсутствует в публичном каталоге и остаётся в административной истории.
 - CRUD через API подтверждён статусами: `GET` — HTTP 200, `POST` — HTTP 201, `PATCH` — HTTP 200, `DELETE` — HTTP 204.
 
-![Таблица услуг в админ-панели](vph06-photographer-crm/docs/vph06-admin-services.png)
+![Таблица услуг в админ-панели](photographer-crm/docs/admin-services.png)
 
 ## 3. Сбор и анализ метрик
 
 - В статистике доступны периоды «Сегодня», «Эта неделя», «Этот месяц» и тепловая карта. Для текущего дня панель показывает 1 визит, среднее время 6:28, 17 взаимодействий и 2 округлённые точки курсора.
 - В PostgreSQL в таблице `behavior_metrics` записано 43 тестовых события: `cursor` — 6, `form_start` — 2, `heartbeat` — 30, `page_end` — 1, `page_view` — 2, `service_view` — 2. Содержимое полей формы не сохраняется; координаты курсора округляются до сетки 20×12.
 
-![Статистика пользователей и тепловая карта](vph06-photographer-crm/docs/vph06-admin-statistics.png)
+![Статистика пользователей и тепловая карта](photographer-crm/docs/admin-statistics.png)
 
-![События в таблице behavior_metrics](vph06-photographer-crm/docs/vph06-behavior-metrics-db.png)
+![События в таблице behavior_metrics](photographer-crm/docs/behavior-metrics-db.png)
 
 ## 4. Тестирование системы приоритизации
 
 - Созданы 10 синтетических заявок: 4 срочных, 3 средних и 3 низких.
 - В списке админ-панели отображаются 4 `hot`, 3 `warm` и 3 `cold` заявки, отсортированные по приоритету. В карточках доступны детали и факторы присвоения приоритета.
-![Тестовые заявки с приоритетами](vph06-photographer-crm/docs/vph06-admin-leads.png)
+![Тестовые заявки с приоритетами](photographer-crm/docs/admin-leads.png)
 
 ## 5. Безопасность и развёртывание
 
@@ -69,7 +69,7 @@
 - Внешние TCP-подключения к портам 80, 8000, 5432, 5050 и 5000 недоступны. pgAdmin и Docker Registry выключены.
 - При закрытом TCP-порте HTTP-ответ 403 не формируется: внешнее подключение отклоняется на сетевом уровне.
 
-![Контейнеры проекта](vph06-photographer-crm/docs/vph06-containers-healthy.png)
+![Контейнеры проекта](photographer-crm/docs/containers-healthy.png)
 
 
 ## 6. Логи и отладка
@@ -77,7 +77,7 @@
 - Для диагностики использовались Docker-логи backend и Nginx.
 - Конфигурация Compose проверена. Frontend собран командой `npm run build` в папке `frontend`; Docker-команды выполнялись отдельно.
 
-## Материалы для сдачи
+## Материалы проекта
 
 - Скриншоты работающего проекта включены в этот отчёт.
 - Исходный код и конфигурационные файлы доступны в этом репозитории. Секреты и локальный `.env` не включены.

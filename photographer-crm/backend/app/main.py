@@ -513,7 +513,7 @@ def seed_priority_demo(
     db: Session = Depends(get_db),
     admin: models.Admin = Depends(get_current_admin),
 ) -> DemoSeedResult:
-    """Create the homework's synthetic 4/3/3 lead set through the real scorer."""
+    """Create a synthetic 4/3/3 lead set through the real scorer."""
     marker = "VPh06 synthetic priority demo"
     existing = db.scalar(select(func.count()).select_from(models.Application).where(models.Application.message.like(f"{marker}%"))) or 0
     if existing:

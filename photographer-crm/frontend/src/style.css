@@ -108,7 +108,7 @@ h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.15rem); font-weight: 500; letter-s
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* VPh06 admin and consent UI */
+/* Admin and consent UI */
 .secondary-button { min-height: 2.75rem; padding: .7rem 1rem; border: 1px solid #d8d2c7; border-radius: .75rem; background: #fff; color: var(--ink); cursor: pointer; font-weight: 700; }
 .secondary-button:hover { border-color: var(--gold); color: var(--gold-dark); }
 .text-button { padding: .4rem .55rem; border: 0; background: transparent; color: var(--gold-dark); cursor: pointer; font: inherit; font-weight: 700; }

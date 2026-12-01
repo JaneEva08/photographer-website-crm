@@ -16,11 +16,11 @@ const copy = {
     name: "Ihr Name", full_name_placeholder: "Vor- und Nachname", email: "E-Mail-Adresse", email_placeholder: "name@beispiel.de", phone: "Telefon", optional: "optional",
     date: "Wunschtermin", region: "Ort / Region", region_placeholder: "z. B. Berlin und Umgebung", contact: "Bevorzugter Kontakt", inspiration: "Inspiration / Referenz",
     message: "Was möchten Sie festhalten?", message_placeholder: "Ein paar Worte zu Ihrer Idee, dem Anlass oder Ihren Wünschen …", consent: "Ich bin einverstanden, dass meine Angaben zur Beantwortung dieser Anfrage verwendet werden.",
-    send: "Anfrage senden", sending: "Wird gesendet …", demo: "Demoformular für ein Lernprojekt. Bitte nur Testdaten verwenden.",
+    send: "Anfrage senden", sending: "Wird gesendet …", demo: "Demonstrationsformular. Bitte nur Testdaten verwenden.",
     sent: "Vielen Dank! Ihre Anfrage ist angekommen. Ich melde mich persönlich bei Ihnen.", send_failed: "Ihre Anfrage konnte nicht gesendet werden. Bitte prüfen Sie die Angaben und versuchen Sie es erneut.",
     connection_failed: "Die Verbindung ist gerade nicht möglich. Bitte laden Sie die Seite später erneut.", services_preparing: "Die Angebotsliste wird gerade vorbereitet. Bitte versuchen Sie es später erneut.",
     analytics: "Freiwillige Statistik", analytics_title: "Hilft mir, die Website zu verbessern.", analytics_text: "Nur mit Ihrer Zustimmung erfasse ich grobe Interaktionen und gerundete Cursorbereiche. Formularinhalte werden dabei nicht erfasst.",
-    agree: "Einverstanden", decline: "Ablehnen", footer: "Fotografie · Lernprojekt", footer_note: "Mit Ruhe gesehen. Mit Gefühl erzählt.", email_option: "E-Mail", phone_option: "Telefon"
+    agree: "Einverstanden", decline: "Ablehnen", footer: "Fotografie · Demo", footer_note: "Mit Ruhe gesehen. Mit Gefühl erzählt.", email_option: "E-Mail", phone_option: "Telefon"
   },
   en: {
     home: "Home", theme: "Change color theme", request: "Send an enquiry", location: "Photography · Germany",
@@ -36,11 +36,11 @@ const copy = {
     name: "Your name", full_name_placeholder: "First and last name", email: "Email address", email_placeholder: "name@example.com", phone: "Phone", optional: "optional",
     date: "Preferred date", region: "Location / region", region_placeholder: "e.g. Berlin and nearby", contact: "Preferred contact method", inspiration: "Inspiration / reference",
     message: "What would you like to capture?", message_placeholder: "A few words about your idea, occasion or wishes …", consent: "I agree that my details may be used to respond to this enquiry.",
-    send: "Send enquiry", sending: "Sending …", demo: "Demo form for a learning project. Please use test data only.",
+    send: "Send enquiry", sending: "Sending …", demo: "Demonstration form. Please use test data only.",
     sent: "Thank you! Your enquiry has arrived. I will get back to you personally.", send_failed: "Your enquiry could not be sent. Please check the details and try again.",
     connection_failed: "The connection is unavailable right now. Please try again later.", services_preparing: "The offer list is being prepared. Please try again later.",
     analytics: "Optional analytics", analytics_title: "Help improve this website.", analytics_text: "With your permission, I collect coarse interactions and rounded cursor areas only. Form contents are never included.",
-    agree: "Allow analytics", decline: "Decline", footer: "Photography · learning project", footer_note: "Seen with care. Told with feeling.", email_option: "Email", phone_option: "Phone"
+    agree: "Allow analytics", decline: "Decline", footer: "Photography · Demo", footer_note: "Seen with care. Told with feeling.", email_option: "Email", phone_option: "Phone"
   },
   ru: {
     home: "На главную", theme: "Сменить тему оформления", request: "Оставить заявку", location: "Фотография · Германия",
@@ -56,11 +56,11 @@ const copy = {
     name: "Ваше имя", full_name_placeholder: "Имя и фамилия", email: "Электронная почта", email_placeholder: "name@example.com", phone: "Телефон", optional: "необязательно",
     date: "Желаемая дата", region: "Город / регион", region_placeholder: "например, Берлин и окрестности", contact: "Предпочтительный способ связи", inspiration: "Референс / вдохновение",
     message: "Что вы хотите запечатлеть?", message_placeholder: "Расскажите об идее, событии или пожеланиях …", consent: "Я согласен(на), что мои данные будут использованы для ответа на эту заявку.",
-    send: "Отправить заявку", sending: "Отправляем …", demo: "Демонстрационная форма учебного проекта. Используйте только тестовые данные.",
+    send: "Отправить заявку", sending: "Отправляем …", demo: "Демонстрационная форма. Используйте только тестовые данные.",
     sent: "Спасибо! Заявка получена. Я свяжусь с вами лично.", send_failed: "Не удалось отправить заявку. Проверьте данные и попробуйте снова.",
     connection_failed: "Сейчас нет соединения с сервером. Попробуйте позже.", services_preparing: "Список услуг готовится. Попробуйте позже.",
     analytics: "Добровольная статистика", analytics_title: "Помогите улучшить сайт.", analytics_text: "Только с вашего согласия я собираю обобщённые действия и округлённые области курсора. Содержимое формы не записывается.",
-    agree: "Разрешить сбор", decline: "Отказаться", footer: "Фотография · учебный проект", footer_note: "Увидеть спокойно. Рассказать с чувством.", email_option: "Электронная почта", phone_option: "Телефон"
+    agree: "Разрешить сбор", decline: "Отказаться", footer: "Фотография · демо", footer_note: "Увидеть спокойно. Рассказать с чувством.", email_option: "Электронная почта", phone_option: "Телефон"
   }
 };
 const supportedLanguages = Object.keys(copy);

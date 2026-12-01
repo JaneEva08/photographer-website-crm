@@ -17,5 +17,5 @@ create_random_secret() {
 
 create_random_secret "$secrets_dir/jwt_secret.txt"
 create_random_secret "$secrets_dir/admin_bootstrap_token.txt"
-echo "VPh06 signing and one-time registration secrets are ready. Existing files were preserved."
+echo "Application signing and one-time registration secrets are ready. Existing files were preserved."
 echo "To register the first admin, read secrets/admin_bootstrap_token.txt in this private server terminal and paste it once into the registration form. Never include it in screenshots or Git."
