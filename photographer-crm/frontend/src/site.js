@@ -21,7 +21,13 @@ const copy = {
     sent: "Vielen Dank! Ihre Anfrage ist angekommen. Ich melde mich persönlich bei Ihnen.", send_failed: "Ihre Anfrage konnte nicht gesendet werden. Bitte prüfen Sie die Angaben und versuchen Sie es erneut.",
     connection_failed: "Die Verbindung ist gerade nicht möglich. Bitte laden Sie die Seite später erneut.", services_preparing: "Die Angebotsliste wird gerade vorbereitet. Bitte versuchen Sie es später erneut.",
     analytics: "Freiwillige Statistik", analytics_title: "Hilft mir, die Website zu verbessern.", analytics_text: "Nur mit Ihrer Zustimmung erfasse ich grobe Interaktionen und gerundete Cursorbereiche. Formularinhalte werden dabei nicht erfasst.",
-    agree: "Einverstanden", decline: "Ablehnen", footer: "Fotografie · Lernprojekt", footer_note: "Mit Ruhe gesehen. Mit Gefühl erzählt.", email_option: "E-Mail", phone_option: "Telefon"
+    agree: "Einverstanden", decline: "Ablehnen", footer: "Fotografie · Funktionsdemo", footer_note: "Mit Ruhe gesehen. Mit Gefühl erzählt.", email_option: "E-Mail", phone_option: "Telefon",
+    demo_identity: "Demonstrationswebsite · fiktives Fotostudio, unverbindliche Beispielpreise.",
+    demo_orders: "Über diese Demo werden keine realen Shootings oder Aufträge angenommen.",
+    demo_scope: "Die Website demonstriert ihre Funktionen und die Abläufe für Besucher. Gestaltung, Fotos und Texte dienen als Beispiele. Für ein Kundenprojekt werden sie individuell auf den Stil und die Vorstellungen des Auftraggebers abgestimmt.",
+    event_image: "Gäste im Gespräch bei einem Galerieempfang — KI-generierte Illustration",
+    sport_image: "Läuferin in Bewegung auf einer Sportbahn — KI-generierte Illustration",
+    love_image: "Paar bei einem gemeinsamen Spaziergang — KI-generierte Illustration"
   },
   en: {
     home: "Home", theme: "Change color theme", request: "Send an enquiry", location: "Photography · Germany",
@@ -42,7 +48,13 @@ const copy = {
     sent: "Thank you! Your enquiry has arrived. I will get back to you personally.", send_failed: "Your enquiry could not be sent. Please check the details and try again.",
     connection_failed: "The connection is unavailable right now. Please try again later.", services_preparing: "The offer list is being prepared. Please try again later.",
     analytics: "Optional analytics", analytics_title: "Help improve this website.", analytics_text: "With your permission, I collect coarse interactions and rounded cursor areas only. Form contents are never included.",
-    agree: "Allow analytics", decline: "Decline", footer: "Photography · learning project", footer_note: "Seen with care. Told with feeling.", email_option: "Email", phone_option: "Phone"
+    agree: "Allow analytics", decline: "Decline", footer: "Photography · functional demo", footer_note: "Seen with care. Told with feeling.", email_option: "Email", phone_option: "Phone",
+    demo_identity: "Demonstration website · fictional photographer and illustrative prices.",
+    demo_orders: "No real photography sessions or orders are accepted through this demo.",
+    demo_scope: "This website demonstrates functionality and visitor workflows. The design, photographs and copy are illustrative. For a client project, they are developed and agreed to match the client's style and vision.",
+    event_image: "Guests chatting at a gallery reception — AI-generated illustration",
+    sport_image: "Runner in motion on an athletics track — AI-generated illustration",
+    love_image: "Couple sharing a moment during a walk — AI-generated illustration"
   },
   ru: {
     home: "На главную", theme: "Сменить тему оформления", request: "Оставить заявку", location: "Фотография · Германия",
@@ -63,7 +75,13 @@ const copy = {
     sent: "Спасибо! Заявка получена. Я свяжусь с вами лично.", send_failed: "Не удалось отправить заявку. Проверьте данные и попробуйте снова.",
     connection_failed: "Сейчас нет соединения с сервером. Попробуйте позже.", services_preparing: "Список услуг готовится. Попробуйте позже.",
     analytics: "Добровольная статистика", analytics_title: "Помогите улучшить сайт.", analytics_text: "Только с вашего согласия я собираю обобщённые действия и округлённые области курсора. Содержимое формы не записывается.",
-    agree: "Разрешить сбор", decline: "Отказаться", footer: "Фотография · учебный проект", footer_note: "Увидеть спокойно. Рассказать с чувством.", email_option: "Электронная почта", phone_option: "Телефон"
+    agree: "Разрешить сбор", decline: "Отказаться", footer: "Фотография · демонстрация функционала", footer_note: "Увидеть спокойно. Рассказать с чувством.", email_option: "Электронная почта", phone_option: "Телефон",
+    demo_identity: "Демонстрационный сайт · вымышленный фотограф, условные цены.",
+    demo_orders: "Реальные съёмки и заказы через это демо не принимаются.",
+    demo_scope: "Сайт демонстрирует функциональность и клиентские сценарии. Визуальное оформление, фотографии и тексты приведены как пример. Для реального проекта они разрабатываются и согласуются индивидуально — под стиль и видение заказчика.",
+    event_image: "Гости общаются на приёме в галерее — ИИ-иллюстрация",
+    sport_image: "Бегунья в движении на спортивной дорожке — ИИ-иллюстрация",
+    love_image: "Пара на совместной прогулке — ИИ-иллюстрация"
   }
 };
 const supportedLanguages = Object.keys(copy);
@@ -99,10 +117,10 @@ app.innerHTML = `
       <h2 id="genre-title">${t("field_title")}</h2>
       <div class="genre-grid">
         <article><div class="genre-art art-story" aria-hidden="true"></div><h3>${t("story")}</h3><p>${t("story_desc")}</p><a href="#anfrage" data-genre="portrait">${t("cta")}</a></article>
-        <article><div class="genre-art art-event" aria-hidden="true"></div><h3>${t("events")}</h3><p>${t("events_desc")}</p><a href="#anfrage" data-genre="event">${t("cta")}</a></article>
-        <article><div class="genre-art art-sport" aria-hidden="true"></div><h3>${t("sport")}</h3><p>${t("sport_desc")}</p><a href="#anfrage" data-genre="performance">${t("cta")}</a></article>
+        <article><div class="genre-art art-event"><img src="/images/events-demo.png" alt="${t("event_image")}" width="1536" height="1024" loading="lazy" decoding="async"></div><h3>${t("events")}</h3><p>${t("events_desc")}</p><a href="#anfrage" data-genre="event">${t("cta")}</a></article>
+        <article><div class="genre-art art-sport"><img src="/images/sport-demo.png" alt="${t("sport_image")}" width="1536" height="1024" loading="lazy" decoding="async"></div><h3>${t("sport")}</h3><p>${t("sport_desc")}</p><a href="#anfrage" data-genre="performance">${t("cta")}</a></article>
         <article><div class="genre-art art-dance" aria-hidden="true"></div><h3>${t("dance")}</h3><p>${t("dance_desc")}</p><a href="#anfrage" data-genre="performance">${t("cta")}</a></article>
-        <article><div class="genre-art art-love" aria-hidden="true"></div><h3>${t("love")}</h3><p>${t("love_desc")}</p><a href="#anfrage" data-genre="portrait">${t("cta")}</a></article>
+        <article><div class="genre-art art-love"><img src="/images/love-story-demo.png" alt="${t("love_image")}" width="1536" height="1024" loading="lazy" decoding="async"></div><h3>${t("love")}</h3><p>${t("love_desc")}</p><a href="#anfrage" data-genre="portrait">${t("cta")}</a></article>
         <article><div class="genre-art art-wedding" aria-hidden="true"></div><h3>${t("weddings")}</h3><p>${t("weddings_desc")}</p><a href="#anfrage" data-genre="wedding">${t("cta")}</a></article>
       </div>
       <p class="genre-note">${t("genre_note")} ${imageNote}.</p>
@@ -188,7 +206,7 @@ app.innerHTML = `
       <div class="consent-actions"><button id="analytics-accept" class="secondary-button">${t("agree")}</button><button id="analytics-decline" class="text-button">${t("decline")}</button></div>
     </section>
   </main>
-  <footer class="site-footer"><span>${t("footer")}</span><span>${t("footer_note")}</span></footer>
+  <footer class="site-footer demo-footer"><div class="footer-signature"><span>${t("footer")}</span><span>${t("footer_note")}</span></div><div class="demo-explanation"><p>${t("demo_identity")} ${t("demo_orders")}</p><p>${t("demo_scope")}</p></div></footer>
 `;
 
 document.documentElement.lang = locale;
