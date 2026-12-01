@@ -1,0 +1,3 @@
+ALTER TABLE applications ADD COLUMN IF NOT EXISTS package_code VARCHAR(40) NOT NULL DEFAULT 'legacy';
+ALTER TABLE applications ADD COLUMN IF NOT EXISTS selected_addons TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE applications ADD COLUMN IF NOT EXISTS price_breakdown TEXT NOT NULL DEFAULT '{}';

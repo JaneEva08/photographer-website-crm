@@ -25,6 +25,7 @@ from .security import (
     hash_password,
     matches_bootstrap_token,
 )
+from .pricing import calculate_configuration, pricing_options
 from .sheets_sync import is_configured as sheets_is_configured
 from .sheets_sync import retry_errors as retry_sheet_errors
 from .sheets_sync import sync_one_pending, sync_reports
@@ -102,6 +103,7 @@ class ServiceRead(ServiceFields):
     model_config = ConfigDict(from_attributes=True)
     id: int
     created_at: datetime
+    pricing_options: dict = Field(default_factory=dict)
 
 
 class ApplicationCreate(BaseModel):
@@ -110,6 +112,8 @@ class ApplicationCreate(BaseModel):
     email: str = Field(min_length=5, max_length=254, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
     phone: str | None = Field(default=None, max_length=48)
     budget_eur: Decimal = Field(gt=0, max_digits=9, decimal_places=2)
+    package_code: str = Field(min_length=3, max_length=40)
+    addon_codes: list[str] = Field(default_factory=list, max_length=12)
     preferred_date: date | None = None
     message: str = Field(default="", max_length=4000)
     contact_consent: bool
@@ -136,6 +140,9 @@ class ApplicationRead(BaseModel):
     email: str
     phone: str | None
     budget_eur: Decimal
+    package_code: str
+    selected_addons: list[dict]
+    price_breakdown: dict
     preferred_date: date | None
     message: str
     contact_consent: bool
@@ -158,6 +165,8 @@ class ApplicationRead(BaseModel):
         values["service_name"] = row.service.name if row.service else ""
         values["category"] = row.service.category if row.service else "Other"
         values["priority_reasons"] = json.loads(row.priority_reasons or "[]")
+        values["selected_addons"] = json.loads(row.selected_addons or "[]")
+        values["price_breakdown"] = json.loads(row.price_breakdown or "{}")
         return cls.model_validate(values)
 
 
@@ -381,16 +390,22 @@ def current_admin(admin: models.Admin = Depends(get_current_admin)) -> dict[str,
 
 
 @app.get("/services", response_model=list[ServiceRead], tags=["services"])
-def list_services(db: Session = Depends(get_db)) -> list[models.Service]:
+def list_services(lang: Literal["de", "en", "ru"] = "de", db: Session = Depends(get_db)) -> list[dict]:
     statement = select(models.Service).where(models.Service.active.is_(True)).order_by(models.Service.category, models.Service.id)
-    return db.scalars(statement).all()
+    return [service_payload(row, lang) for row in db.scalars(statement).all()]
 
 
 @app.get("/admin/services", response_model=list[ServiceRead], tags=["admin services"])
 def list_all_services(
     db: Session = Depends(get_db), admin: models.Admin = Depends(get_current_admin)
-) -> list[models.Service]:
-    return db.scalars(select(models.Service).order_by(models.Service.category, models.Service.id)).all()
+) -> list[dict]:
+    return [service_payload(row) for row in db.scalars(select(models.Service).order_by(models.Service.category, models.Service.id)).all()]
+
+
+def service_payload(row: models.Service, language: str = "de") -> dict:
+    payload = ServiceRead.model_validate(row).model_dump()
+    payload["pricing_options"] = pricing_options(row, language)
+    return payload
 
 
 @app.post("/admin/services", response_model=ServiceRead, status_code=201, tags=["admin services"])
@@ -410,7 +425,7 @@ def create_service(
         raise HTTPException(status_code=409, detail="Service with this name already exists") from exc
     db.refresh(row)
     logging.info("Created service id=%s", row.id)
-    return row
+    return service_payload(row)
 
 
 @app.patch("/admin/services/{service_id}", response_model=ServiceRead, tags=["admin services"])
@@ -440,7 +455,7 @@ def update_service(
         db.rollback()
         raise HTTPException(status_code=409, detail="Service with this name already exists") from exc
     db.refresh(row)
-    return row
+    return service_payload(row)
 
 
 @app.delete("/admin/services/{service_id}", status_code=204, tags=["admin services"])
@@ -465,8 +480,12 @@ def create_application(payload: ApplicationCreate, db: Session = Depends(get_db)
     service = db.get(models.Service, payload.service_id)
     if service is None or not service.active:
         raise HTTPException(status_code=404, detail="Service not found or unavailable")
-    if not service.min_price_eur <= payload.budget_eur <= service.max_price_eur:
-        raise HTTPException(status_code=422, detail="Budget must be within the selected service price range")
+    try:
+        breakdown = calculate_configuration(service, payload.package_code, payload.addon_codes, payload.language)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if payload.budget_eur != breakdown["estimated_total_eur"]:
+        raise HTTPException(status_code=422, detail="The displayed estimate does not match the selected package and add-ons")
 
     client = db.scalar(select(models.Client).where(models.Client.email == payload.email))
     if client is None:
@@ -482,7 +501,9 @@ def create_application(payload: ApplicationCreate, db: Session = Depends(get_db)
 
     score, label, reasons = _lead_score(payload, service)
     row = models.Application(
-        **payload.model_dump(),
+        **payload.model_dump(exclude={"addon_codes"}),
+        selected_addons=json.dumps(breakdown["addons"], ensure_ascii=False, default=str),
+        price_breakdown=json.dumps(breakdown, ensure_ascii=False, default=str),
         client_id=client.id,
         contact_consent_at=datetime.now(timezone.utc),
         priority_score=score,
@@ -513,7 +534,7 @@ def seed_priority_demo(
     db: Session = Depends(get_db),
     admin: models.Admin = Depends(get_current_admin),
 ) -> DemoSeedResult:
-    """Create a synthetic 4/3/3 lead set through the real scorer."""
+    """Create the homework's synthetic 4/3/3 lead set through the real scorer."""
     marker = "VPh06 synthetic priority demo"
     existing = db.scalar(select(func.count()).select_from(models.Application).where(models.Application.message.like(f"{marker}%"))) or 0
     if existing:
@@ -526,26 +547,28 @@ def seed_priority_demo(
     if service is None:
         raise HTTPException(status_code=409, detail="Create at least one active service first")
 
-    cases: list[tuple[str, Decimal, date, str, str | None, str | None]] = []
-    midpoint = (service.max_price_eur + service.min_price_eur) / Decimal("2")
+    cases: list[tuple[str, str, date, str, str | None, str | None]] = []
     for index in range(4):
-        cases.append((f"Demo Hot {index + 1}", service.max_price_eur, datetime.now(BERLIN).date() + timedelta(days=7 + index),
+        cases.append((f"Demo Hot {index + 1}", "signature", datetime.now(BERLIN).date() + timedelta(days=7 + index),
                       f"{marker} hot {index + 1}. Detailed synthetic enquiry with schedule, location and references.", "Berlin", "https://example.invalid/reference"))
     for index in range(3):
-        cases.append((f"Demo Warm {index + 1}", min(service.max_price_eur, midpoint + Decimal("0.01")), datetime.now(BERLIN).date() + timedelta(days=45 + index),
+        cases.append((f"Demo Warm {index + 1}", "story", datetime.now(BERLIN).date() + timedelta(days=45 + index),
                       f"{marker} warm {index + 1}.", None, None))
     for index in range(3):
-        cases.append((f"Demo Cold {index + 1}", max(service.min_price_eur, Decimal("0.01")), datetime.now(BERLIN).date() + timedelta(days=220 + index),
+        cases.append((f"Demo Cold {index + 1}", "essential", datetime.now(BERLIN).date() + timedelta(days=220 + index),
                       f"{marker} cold {index + 1}.", None, None))
 
     counts = {"hot": 0, "warm": 0, "cold": 0}
-    for index, (name, budget, requested_date, message, location, reference) in enumerate(cases):
-        budget = budget.quantize(Decimal("0.01"))
+    for index, (name, package_code, requested_date, message, location, reference) in enumerate(cases):
+        breakdown = calculate_configuration(service, package_code, [], "de")
+        budget = breakdown["estimated_total_eur"]
         payload = ApplicationCreate(
             service_id=service.id,
             full_name=name,
             email=f"vph06-demo-{index + 1}@example.invalid",
             budget_eur=budget,
+            package_code=package_code,
+            addon_codes=[],
             preferred_date=requested_date,
             message=message,
             contact_consent=True,
@@ -558,9 +581,11 @@ def seed_priority_demo(
         db.add(client)
         db.flush()
         row = models.Application(
-            **payload.model_dump(), client_id=client.id, priority_score=score, priority_label=label,
+            **payload.model_dump(exclude={"addon_codes"}), client_id=client.id, priority_score=score, priority_label=label,
             contact_consent_at=datetime.now(timezone.utc),
             priority_reasons=json.dumps(reasons, ensure_ascii=False),
+            selected_addons="[]",
+            price_breakdown=json.dumps(breakdown, ensure_ascii=False, default=str),
         )
         db.add(row)
         db.flush()
